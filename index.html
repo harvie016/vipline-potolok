@@ -610,19 +610,28 @@
     phone.value = out;
   });
 
-  /* submit (demo: no backend) */
+  /* submit -> WhatsApp клиента */
   const form = document.getElementById('leadForm');
   const ok = document.getElementById('formOk');
+  const WA_PHONE = '79174807634';
   form.addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('fName').value.trim();
     if (name.length < 2) { ok.style.color = '#E8907A'; ok.textContent = 'Напишите, как к вам обращаться'; return; }
     if (phone.value.replace(/\D/g, '').length < 11) { ok.style.color = '#E8907A'; ok.textContent = 'Проверьте номер телефона'; return; }
+    const note = document.getElementById('fNote').value.trim();
+    const calcTxt = (document.getElementById('sum')?.textContent || '').trim() + ' (' + (document.getElementById('per')?.textContent || '').trim() + ')';
+    let msg = 'Здравствуйте! Хочу записаться на замер.\nИмя: ' + name + '\nТелефон: ' + phone.value;
+    if (note) msg += '\nКомментарий: ' + note;
+    if (calcTxt.trim() !== '()') msg += '\nРасчёт: ' + calcTxt;
+    const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+    window.location.href = url;
     ok.style.color = '#A9C39B';
-    ok.textContent = 'Заявка отправлена — перезвоним в течение 15 минут.';
+    ok.textContent = 'Открываю WhatsApp — отправьте сообщение, и мы ответим в течение 15 минут.';
     form.reset();
     phone.dispatchEvent(new Event('input'));
   });
+
 })();
 </script>
 </body>
